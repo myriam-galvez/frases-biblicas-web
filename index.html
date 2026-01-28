@@ -1,0 +1,843 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Frases + Referencias Bíblicas (Católica) — Español (México)</title>
+  <style>
+    :root{
+      --bg1:#0b1220;
+      --bg2:#121a2f;
+      --card:#0f1730cc;
+      --stroke:#2a3760;
+      --text:#eaf0ff;
+      --muted:#b9c6ffcc;
+      --accent:#8b5cf6;
+      --accent2:#22c55e;
+      --warn:#f59e0b;
+      --danger:#ef4444;
+      --shadow: 0 12px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --radius2: 14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      --sans: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: var(--sans);
+      color: var(--text);
+      background:
+        radial-gradient(1200px 700px at 20% 10%, #3b82f633, transparent 60%),
+        radial-gradient(900px 600px at 80% 30%, #a78bfa2b, transparent 55%),
+        radial-gradient(700px 500px at 40% 90%, #22c55e1f, transparent 55%),
+        linear-gradient(180deg, var(--bg1), var(--bg2));
+      min-height:100vh;
+    }
+
+    header{
+      padding:20px 16px 10px;
+      max-width: 1200px;
+      margin:0 auto;
+    }
+    .title{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      flex-wrap:wrap;
+    }
+    .badge{
+      font-size:12px;
+      padding:6px 10px;
+      border:1px solid var(--stroke);
+      border-radius:999px;
+      color: var(--muted);
+      background: #0d1430aa;
+    }
+    h1{
+      margin:0;
+      font-size: clamp(18px, 2.2vw, 28px);
+      letter-spacing: .2px;
+    }
+    .subtitle{
+      margin:10px 0 0;
+      color: var(--muted);
+      line-height:1.4;
+      font-size: 14px;
+      max-width: 920px;
+    }
+
+    .container{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 16px 30px;
+      display:grid;
+      grid-template-columns: 420px 1fr;
+      gap:16px;
+    }
+
+    .panel{
+      background: #0b1230aa;
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .panel .panel-h{
+      padding:14px 14px 10px;
+      border-bottom: 1px solid var(--stroke);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+    }
+    .panel .panel-h h2{
+      margin:0;
+      font-size: 14px;
+      letter-spacing:.3px;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .panel .panel-b{
+      padding:14px;
+    }
+
+    label{
+      display:block;
+      font-size: 13px;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+    select, input[type="text"]{
+      width:100%;
+      border-radius: 14px;
+      border:1px solid var(--stroke);
+      background: #08102ae6;
+      color: var(--text);
+      padding: 12px 12px;
+      outline:none;
+      box-shadow: inset 0 0 0 1px transparent;
+    }
+    select:focus, input[type="text"]:focus{
+      border-color:#6d7cff;
+      box-shadow: 0 0 0 3px #4f46e533;
+    }
+
+    .hint{
+      font-size: 12px;
+      color: #cbd5ffb3;
+      margin-top:6px;
+      line-height:1.35;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      padding:10px;
+      border-radius: 14px;
+      border:1px solid var(--stroke);
+      background:#08102ae6;
+      min-height: 54px;
+    }
+    .chip{
+      display:flex;
+      align-items:center;
+      gap:8px;
+      border:1px solid #32406b;
+      background:#0a1436;
+      padding:8px 10px;
+      border-radius:999px;
+      user-select:none;
+      cursor:pointer;
+      font-size:13px;
+      color: var(--text);
+      transition: transform .08s ease, border-color .2s ease;
+    }
+    .chip input{ accent-color: var(--accent); }
+    .chip:active{ transform: scale(.98); }
+    .chip[data-on="true"]{
+      border-color:#7c3aed;
+      background: #1a0f3dcc;
+    }
+
+    .actions{
+      display:flex;
+      justify-content:center;
+      padding:14px;
+      border-top:1px solid var(--stroke);
+      background: #09102ae6;
+    }
+    .btn{
+      border:none;
+      cursor:pointer;
+      border-radius: 999px;
+      padding: 12px 16px;
+      font-weight: 700;
+      letter-spacing:.2px;
+      color:white;
+      background: linear-gradient(135deg, var(--accent), #3b82f6);
+      box-shadow: 0 10px 24px rgba(139,92,246,.25);
+      transition: transform .08s ease, filter .2s ease;
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+    }
+    .btn:active{ transform: scale(.99); }
+    .btn.secondary{
+      background: linear-gradient(135deg, #334155, #1f2937);
+      box-shadow:none;
+      border:1px solid var(--stroke);
+      color: var(--text);
+    }
+    .small{
+      font-size:12px;
+      padding:10px 12px;
+      border-radius:999px;
+    }
+
+    .filterRow{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .filterRow .label{
+      color: var(--muted);
+      font-size:12px;
+    }
+    .filterBtn{
+      border:1px solid var(--stroke);
+      background:#0a1436;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 800;
+      font-size: 13px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    .filterBtn:active{ transform: scale(.99); }
+    .filterBtn.on{
+      border-color:#7c3aed;
+      background:#1a0f3dcc;
+    }
+
+    .cards{
+      display:flex;
+      flex-direction:column;
+      gap:12px;
+      padding: 14px;
+    }
+
+    .card{
+      border:1px solid var(--stroke);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, #0b1434cc, #071028cc);
+      box-shadow: 0 10px 24px rgba(0,0,0,.25);
+      overflow:hidden;
+    }
+    .cardHead{
+      display:flex;
+      align-items:stretch;
+      gap:12px;
+      padding: 12px;
+      border-bottom: 1px solid #243058;
+    }
+    .art{
+      width: 92px;
+      min-width: 92px;
+      height: 92px;
+      border-radius: 16px;
+      border:1px solid #2a3760;
+      background: radial-gradient(70px 70px at 30% 30%, #ffffff22, transparent 55%),
+                  linear-gradient(135deg, #7c3aed44, #3b82f644);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+    }
+    .meta{
+      flex:1;
+      display:flex;
+      flex-direction:column;
+      gap:6px;
+      min-width: 0;
+    }
+    .meta .kicker{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+    .pill{
+      font-size:12px;
+      padding:4px 10px;
+      border-radius:999px;
+      border:1px solid #2a3760;
+      background:#0a1332;
+      color: var(--muted);
+      white-space:nowrap;
+      max-width: 100%;
+    }
+    .meta h3{
+      margin:0;
+      font-size: 16px;
+      line-height:1.25;
+      letter-spacing:.2px;
+    }
+
+    .cardBody{
+      padding: 12px 12px 10px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+    blockquote{
+      margin:0;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border:1px solid #2a3760;
+      background:#08102ae6;
+      color:#eaf0ff;
+      line-height:1.45;
+    }
+    .verseRef{
+      font-family: var(--mono);
+      font-size: 12.5px;
+      color:#dbe6ff;
+      opacity:.95;
+    }
+    .verseIdea{
+      margin-top:6px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height:1.45;
+    }
+
+    .cardActions{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      padding: 0 12px 12px;
+    }
+
+    .btnTiny{
+      border:1px solid var(--stroke);
+      background:#0a1436;
+      color: var(--text);
+      padding: 10px 12px;
+      border-radius: 999px;
+      cursor:pointer;
+      font-weight: 700;
+      font-size: 13px;
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      transition: transform .08s ease, background .2s ease, border-color .2s ease;
+    }
+    .btnTiny:active{ transform: scale(.99); }
+    .btnTiny.good{ border-color:#2c6; }
+    .btnTiny.share{ border-color:#60a5fa; }
+
+    .footerNote{
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 16px 22px;
+      color: #cbd5ffb3;
+      font-size: 12.5px;
+      line-height:1.5;
+    }
+    .footerNote strong{ color:#e8edff; }
+
+    .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      background: #0a1436;
+      color: var(--text);
+      border:1px solid var(--stroke);
+      border-radius: 999px;
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      opacity:0;
+      pointer-events:none;
+      transition: opacity .25s ease, transform .25s ease;
+      z-index: 999;
+      font-size: 13px;
+    }
+    .toast.on{
+      opacity:1;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    @media (max-width: 960px){
+      .container{ grid-template-columns: 1fr; }
+      .panel{ border-radius: 22px; }
+    }
+
+    @media print{
+      body{ background:white !important; color:#111827 !important; }
+      header, .container{ max-width: 100% !important; }
+      .panel{ box-shadow:none !important; border:1px solid #e5e7eb !important; background:white !important; }
+      .panel .panel-h, .actions, .toast{ display:none !important; }
+      .cards{ padding:0 !important; }
+      .card{ break-inside: avoid; box-shadow:none !important; border:1px solid #e5e7eb !important; background:white !important; }
+      .cardHead{ border-bottom: 1px solid #e5e7eb !important; }
+      .pill{ border:1px solid #e5e7eb !important; background:#f9fafb !important; color:#374151 !important; }
+      blockquote{ border:1px solid #e5e7eb !important; background:#f9fafb !important; color:#111827 !important; }
+      .verseIdea{ color:#374151 !important; }
+      .cardActions{ display:none !important; }
+      .footerNote{ color:#374151 !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="title">
+      <h1>Frases motivacionales + referencias bíblicas (Católica)</h1>
+      <span class="badge">Español (México) • Modo “app” móvil • Tarjetas apiladas</span>
+    </div>
+    <p class="subtitle">
+      Selecciona tu situación y cómo te sientes. Generaré una frase positiva y una <strong>referencia</strong> bíblica católica con una
+      <strong>idea/paráfrasis</strong> (no texto literal) para cuidar temas de copyright.
+    </p>
+  </header>
+
+  <main class="container">
+    <!-- LEFT -->
+    <section class="panel" aria-label="Entradas">
+      <div class="panel-h">
+        <h2>Tu selección</h2>
+        <button class="btn secondary small" id="btnLimpiar" type="button">🧹 Limpiar tarjetas</button>
+      </div>
+      <div class="panel-b">
+        <label for="situacion">Situación que estás pasando</label>
+        <select id="situacion">
+          <option value="duelo_muerte">Duelo por muerte de un ser querido</option>
+          <option value="duelo_trabajo">Duelo por trabajo (pérdida / cambio)</option>
+          <option value="enfermedad">Enfermedad</option>
+          <option value="entrevista">Nervios por una entrevista de trabajo</option>
+          <option value="desmotivacion_vida">Desmotivación en su vida</option>
+
+          <option value="ansiedad_futuro">Ansiedad por el futuro / incertidumbre</option>
+          <option value="conflicto_familiar">Conflicto familiar o de pareja</option>
+          <option value="soledad">Soledad / sentirte sin apoyo</option>
+          <option value="estres_financiero">Estrés financiero / deudas</option>
+          <option value="culpa_arrepentimiento">Culpa o arrepentimiento</option>
+        </select>
+        <div class="hint">Tip: puedes generar varias tarjetas y se irán apilando a la derecha.</div>
+
+        <label>Cómo te sientes (puedes elegir varias)</label>
+        <div class="chips" id="emocionesBox" role="group" aria-label="Emociones"></div>
+
+        <label for="nota">Opcional: una palabra sobre tu caso (solo para personalizar)</label>
+        <input id="nota" type="text" maxlength="80" placeholder="Ej. “mañana tengo entrevista” / “me siento sin fuerzas”" />
+        <div class="hint">No se guarda nada; solo sirve para que la frase suene más cercana.</div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="btnGenerar" type="button">✨ Generar</button>
+      </div>
+    </section>
+
+    <!-- RIGHT -->
+    <section class="panel" aria-label="Resultados">
+      <div class="panel-h">
+        <h2>Tarjetas</h2>
+        <div class="filterRow">
+          <span class="label">Filtro:</span>
+          <button class="filterBtn on" type="button" data-filter="todos">Todos</button>
+          <button class="filterBtn" type="button" data-filter="jesus">Jesús</button>
+          <button class="filterBtn" type="button" data-filter="maria">María</button>
+          <button class="filterBtn" type="button" data-filter="dios">Dios</button>
+          <button class="btn secondary small" id="btnPDF" type="button">🖨️ Exportar a PDF</button>
+        </div>
+      </div>
+      <div class="cards" id="cards"></div>
+    </section>
+  </main>
+
+  <div class="footerNote">
+    <strong>Nota importante (copyright):</strong> Esta página muestra <strong>referencias</strong> y una <strong>idea/paráfrasis</strong> del mensaje del versículo.
+    Para leer el texto literal, por favor consúltalo directamente en una <strong>Biblia Católica</strong> (impresa o digital).
+  </div>
+
+  <div class="toast" id="toast" aria-live="polite"></div>
+
+  <script>
+    const EMOCIONES = [
+      "Nervios","Tristeza","Miedo","Desmotivación","Coraje","Preocupación",
+      "Ansiedad","Soledad","Cansancio","Culpa","Esperanza (poquita, pero existe)"
+    ];
+
+    const BIBLIA = {
+      duelo_muerte: [
+        { ref:"Apocalipsis 21:4", idea:"Dios promete consuelo y un final para el dolor; no todo termina aquí.", focus:"dios" },
+        { ref:"Juan 14:1–3", idea:"Jesús invita a confiar; prepara un lugar y sostiene la esperanza.", focus:"jesus" },
+        { ref:"Salmo 34:18", idea:"El Señor se acerca especialmente cuando el corazón está roto.", focus:"dios" },
+        { ref:"Romanos 8:38–39", idea:"Nada puede separarte del amor de Dios, ni siquiera la pérdida.", focus:"dios" }
+      ],
+      duelo_trabajo: [
+        { ref:"Jeremías 29:11", idea:"Dios ve más allá del momento y puede abrir un futuro con sentido.", focus:"dios" },
+        { ref:"Mateo 6:26–34", idea:"Tu vida vale; confía paso a paso sin cargar todo el mañana hoy.", focus:"jesus" },
+        { ref:"Salmo 37:5", idea:"Encomienda tu camino al Señor y sigue avanzando con fe.", focus:"dios" },
+        { ref:"Filipenses 4:6–7", idea:"Presenta tus preocupaciones a Dios y busca una paz que te sostenga.", focus:"dios" }
+      ],
+      enfermedad: [
+        { ref:"Salmo 41:3", idea:"Dios cuida en la debilidad; hay acompañamiento incluso en el dolor.", focus:"dios" },
+        { ref:"Mateo 11:28–30", idea:"Jesús ofrece descanso a quien está cansado y cargado.", focus:"jesus" },
+        { ref:"2 Corintios 12:9", idea:"La gracia sostiene; la fortaleza puede crecer en medio de la fragilidad.", focus:"dios" },
+        { ref:"Santiago 5:14–15", idea:"La comunidad y la oración son un camino de consuelo y esperanza.", focus:"dios" }
+      ],
+      entrevista: [
+        { ref:"Josué 1:9", idea:"Sé valiente: no estás sola; Dios acompaña cada paso.", focus:"dios" },
+        { ref:"Proverbios 3:5–6", idea:"Confía y pide dirección; tu camino puede enderezarse.", focus:"dios" },
+        { ref:"Salmo 56:3–4", idea:"Cuando llegue el miedo, apóyate en Dios y respira confianza.", focus:"dios" },
+        { ref:"Lucas 12:11–12", idea:"En momentos difíciles, Dios puede darte claridad y palabras.", focus:"dios" }
+      ],
+      desmotivacion_vida: [
+        { ref:"Isaías 40:31", idea:"La esperanza en Dios renueva fuerzas y ánimo para seguir.", focus:"dios" },
+        { ref:"Salmo 23:1–3", idea:"Dios guía y restaura por dentro; no tienes que sola con todo.", focus:"dios" },
+        { ref:"Gálatas 6:9", idea:"No te rindas: la constancia trae fruto a su tiempo.", focus:"dios" },
+        { ref:"Filipenses 1:6", idea:"Lo bueno que empezó en ti puede continuar; no se acabó.", focus:"dios" }
+      ],
+      ansiedad_futuro: [
+        { ref:"Mateo 6:34", idea:"Vive hoy: cada día trae lo suyo; da un paso a la vez.", focus:"jesus" },
+        { ref:"Salmo 121:1–2", idea:"Tu ayuda viene de Dios; no tienes que controlarlo todo.", focus:"dios" },
+        { ref:"Filipenses 4:6–7", idea:"Ora con sinceridad; busca paz interior en medio del ruido.", focus:"dios" }
+      ],
+      conflicto_familiar: [
+        { ref:"Efesios 4:31–32", idea:"Da espacio al perdón y a la bondad; corta la cadena del resentimiento.", focus:"dios" },
+        { ref:"Mateo 5:9", idea:"La paz se construye; Dios bendice a quien busca reconciliar.", focus:"jesus" },
+        { ref:"Proverbios 15:1", idea:"Una respuesta suave puede apagar la tensión.", focus:"dios" }
+      ],
+      soledad: [
+        { ref:"Salmo 27:10", idea:"Aunque falte apoyo humano, Dios no abandona.", focus:"dios" },
+        { ref:"Mateo 28:20", idea:"Jesús promete estar contigo; no estás “por tu cuenta”.", focus:"jesus" },
+        { ref:"Isaías 43:2", idea:"En aguas profundas, Dios acompaña; no te hundes sola.", focus:"dios" }
+      ],
+      estres_financiero: [
+        { ref:"Mateo 6:31–33", idea:"Busca lo esencial y confía en provisión paso a paso.", focus:"jesus" },
+        { ref:"Salmo 37:25", idea:"Dios sostiene; habrá caminos para salir adelante.", focus:"dios" },
+        { ref:"Proverbios 16:3", idea:"Encomienda tus planes a Dios y actúa con calma.", focus:"dios" }
+      ],
+      culpa_arrepentimiento: [
+        { ref:"Salmo 51:10", idea:"Pide un corazón nuevo; la renovación interior es posible.", focus:"dios" },
+        { ref:"1 Juan 1:9", idea:"Reconocer y volver a Dios abre perdón y limpieza interior.", focus:"dios" },
+        { ref:"Lucas 15:20–24", idea:"Dios recibe con misericordia al que regresa; hay segunda oportunidad.", focus:"dios" }
+      ]
+    };
+
+    const FRASES = {
+      duelo_muerte: [
+        "Hoy duele, y está bien reconocerlo. Tu amor por esa persona sigue vivo en ti.",
+        "No tienes que “estar bien” rápido. Un paso pequeño también cuenta.",
+        "Tu corazón está sanando aunque no se note todavía."
+      ],
+      duelo_trabajo: [
+        "Perder algo no significa que pierdas tu valor. Tu valor sigue intacto.",
+        "Esta pausa puede ser un puente: respira, reorganiza y vuelve a intentarlo.",
+        "Lo que viene puede ser mejor de lo que hoy imaginas."
+      ],
+      enfermedad: [
+        "Tu cuerpo y tu alma merecen paciencia. No estás sola en este proceso.",
+        "Hoy enfócate en lo que sí puedes: descanso, fe, y un paso a la vez.",
+        "Aunque sea lento, cada avance cuenta."
+      ],
+      entrevista: [
+        "Respira: tu experiencia habla por ti. Hoy solo necesitas presentarte con calma.",
+        "No estás pidiendo permiso para brillar. Estás mostrando quién eres.",
+        "Vas preparada. Confía en tu proceso."
+      ],
+      desmotivacion_vida: [
+        "No tienes que sentirte fuerte para seguir. Solo necesitas no rendirte hoy.",
+        "Si hoy solo puedes con lo mínimo, eso también es valentía.",
+        "Tu vida no se mide por un día difícil. Se mide por tu regreso."
+      ],
+      ansiedad_futuro: [
+        "El futuro no se resuelve hoy. Hoy solo se camina el siguiente paso.",
+        "Si tu mente corre, regresa a tu respiración: aquí y ahora.",
+        "La claridad llega cuando bajas el ruido y sigues con constancia."
+      ],
+      conflicto_familiar: [
+        "La paz empieza cuando eliges responder con dignidad, no con impulso.",
+        "Puedes poner límites sin perder tu bondad.",
+        "No tienes que ganar una discusión; necesitas cuidar tu corazón."
+      ],
+      soledad: [
+        "Aunque hoy se sienta vacío, tu vida sigue teniendo propósito.",
+        "Pedir apoyo no es debilidad: es sabiduría.",
+        "No estás sola: hay amor que te sostiene, incluso si hoy no lo ves."
+      ],
+      estres_financiero: [
+        "Paso a paso: ordena lo urgente, suelta lo que no controlas y avanza.",
+        "Tu situación no define tu destino. Define tu punto de partida.",
+        "La calma es estratégica: con calma tomas mejores decisiones."
+      ],
+      culpa_arrepentimiento: [
+        "Equivocarte no te cancela. Aprender y volver a empezar sí te transforma.",
+        "Dios no te define por tu peor momento.",
+        "Haz lo reparable, pide perdón si toca, y suelta el resto."
+      ]
+    };
+
+    // SVGs originales (no copyrighted)
+    function svgArt(kind){
+      const base = (inner) => `
+        <svg width="92" height="92" viewBox="0 0 92 92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="g1" x1="0" y1="0" x2="92" y2="92">
+              <stop stop-color="#8B5CF6" stop-opacity="0.9"/>
+              <stop offset="1" stop-color="#3B82F6" stop-opacity="0.9"/>
+            </linearGradient>
+            <radialGradient id="g2" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(26 22) rotate(55) scale(56 56)">
+              <stop stop-color="white" stop-opacity="0.35"/>
+              <stop offset="1" stop-color="white" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="6" y="6" width="80" height="80" rx="18" fill="url(#g1)" fill-opacity="0.22"/>
+          <rect x="6" y="6" width="80" height="80" rx="18" fill="url(#g2)"/>
+          ${inner}
+        </svg>
+      `;
+
+      if(kind==="maria"){
+        return base(`
+          <path d="M46 22c8 6 14 16 14 28 0 14-7 22-14 24-7-2-14-10-14-24 0-12 6-22 14-28Z" fill="#ffffff33" stroke="#ffffff88"/>
+          <path d="M32 44c7-6 21-6 28 0" stroke="#ffffffaa" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="46" cy="30" r="2.3" fill="#ffffffcc"/>
+          <path d="M46 56c-6 0-10 3-14 7 5 6 11 10 14 11 3-1 9-5 14-11-4-4-8-7-14-7Z" fill="#ffffff2a"/>
+        `);
+      }
+      if(kind==="jesus"){
+        return base(`
+          <circle cx="46" cy="40" r="18" fill="#ffffff22" stroke="#ffffff88"/>
+          <path d="M40 34c2-3 4-4 6-4s4 1 6 4" stroke="#ffffffaa" stroke-width="2" stroke-linecap="round"/>
+          <path d="M40 44c3 3 9 3 12 0" stroke="#ffffffaa" stroke-width="2" stroke-linecap="round"/>
+          <path d="M46 64v12" stroke="#ffffff55" stroke-width="2" stroke-linecap="round"/>
+        `);
+      }
+      if(kind==="dios"){
+        return base(`
+          <path d="M46 20c12 0 22 10 22 22 0 14-10 24-22 30-12-6-22-16-22-30 0-12 10-22 22-22Z" fill="#ffffff22" stroke="#ffffff88"/>
+          <path d="M46 30v28" stroke="#ffffff88" stroke-width="2" stroke-linecap="round"/>
+          <path d="M38 40h16" stroke="#ffffff88" stroke-width="2" stroke-linecap="round"/>
+        `);
+      }
+      return base(`
+        <path d="M46 22c12 0 22 10 22 22 0 18-14 30-22 34-8-4-22-16-22-34 0-12 10-22 22-22Z" fill="#ffffff22" stroke="#ffffff88"/>
+        <path d="M46 30v34" stroke="#ffffff88" stroke-width="2" stroke-linecap="round"/>
+      `);
+    }
+
+    // UI
+    const emocionesBox = document.getElementById("emocionesBox");
+    const estadoEmociones = new Set(["Nervios"]); // default
+
+    function renderEmociones(){
+      emocionesBox.innerHTML = "";
+      EMOCIONES.forEach((emo) => {
+        const id = "emo_" + emo.toLowerCase().replace(/[^a-z0-9áéíóúñ]+/gi,"_");
+        const wrap = document.createElement("label");
+        wrap.className = "chip";
+        wrap.setAttribute("for", id);
+        const checked = estadoEmociones.has(emo);
+        wrap.dataset.on = checked ? "true" : "false";
+        wrap.innerHTML = `
+          <input id="${id}" type="checkbox" ${checked ? "checked":""} />
+          <span>${emo}</span>
+        `;
+        wrap.addEventListener("click", () => {
+          const cb = wrap.querySelector("input");
+          const will = !cb.checked;
+          cb.checked = will;
+          if(will) estadoEmociones.add(emo); else estadoEmociones.delete(emo);
+          wrap.dataset.on = will ? "true" : "false";
+        });
+        emocionesBox.appendChild(wrap);
+      });
+    }
+    renderEmociones();
+
+    const elSituacion = document.getElementById("situacion");
+    const elNota = document.getElementById("nota");
+    const elCards = document.getElementById("cards");
+    const toast = document.getElementById("toast");
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("on");
+      setTimeout(()=>toast.classList.remove("on"), 1500);
+    }
+    function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+
+    function composeVerse(sitKey){
+      const options = BIBLIA[sitKey] || [];
+      if(!options.length){
+        return { ref:"Salmo 23:1–3", idea:"Dios guía y restaura por dentro; no tienes que cargar sola.", focus:"dios" };
+      }
+      return pick(options);
+    }
+
+    function buildPersonalTouch(nota){
+      const clean = (nota || "").trim();
+      if(!clean) return "";
+      return `(Nota: “${clean}”)`;
+    }
+
+    function composeFrase(sitKey, emociones, nota){
+      const base = pick(FRASES[sitKey] || ["Respira. Hoy también cuenta."]);
+      const emos = Array.from(emociones);
+      const addOns = [];
+      if(emos.includes("Nervios") || emos.includes("Ansiedad")) addOns.push("Inhala profundo 4 segundos, exhala 6. Repite 3 veces.");
+      if(emos.includes("Tristeza")) addOns.push("Permítete sentir sin juzgarte.");
+      if(emos.includes("Miedo")) addOns.push("El valor no es ausencia de miedo: es avanzar con miedo.");
+      if(emos.includes("Coraje")) addOns.push("El coraje es energía: úsala para proteger tus límites, no para lastimarte.");
+      if(emos.includes("Cansancio")) addOns.push("Descansar también es avanzar.");
+      if(emos.includes("Soledad")) addOns.push("Pedir apoyo es una forma de fortaleza.");
+      if(emos.includes("Esperanza (poquita, pero existe)")) addOns.push("Esa chispita de esperanza es suficiente para empezar.");
+
+      const extra = addOns.length ? " " + pick(addOns) : "";
+      const touch = buildPersonalTouch(nota);
+      return `${base}${extra} ${touch}`.trim();
+    }
+
+    function escapeHtml(s){
+      return (s+"").replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(">","&gt;").replaceAll('"',"&quot;");
+    }
+
+    function makeCard({situacionLabel, emociones, nota}){
+      const sitKey = elSituacion.value;
+      const verse = composeVerse(sitKey);
+      const focus = verse.focus || "todos"; // enfoque automático por versículo
+      const frase = composeFrase(sitKey, emociones, nota);
+      const emosTxt = Array.from(emociones).join(", ") || "—";
+
+      const shareText =
+`Frase:
+${frase}
+
+Referencia bíblica (Católica):
+${verse.ref}
+Idea/paráfrasis (no literal):
+${verse.idea}
+
+Nota: Para el texto literal, revisa una Biblia Católica.`;
+
+      const card = document.createElement("article");
+      card.className = "card";
+      card.dataset.focus = focus;
+
+      card.innerHTML = `
+        <div class="cardHead">
+          <div class="art">${svgArt(focus)}</div>
+          <div class="meta">
+            <div class="kicker">
+              <span class="pill">Situación: ${escapeHtml(situacionLabel)}</span>
+              <span class="pill">Enfoque: ${escapeHtml(focus==="jesus"?"Jesús":focus==="maria"?"Virgen María":focus==="dios"?"Dios":"Todos")}</span>
+              <span class="pill">Emociones: ${escapeHtml(emosTxt)}</span>
+            </div>
+            <h3>Mensaje para ti</h3>
+          </div>
+        </div>
+
+        <div class="cardBody">
+          <blockquote>
+            <strong>Frase:</strong><br/>
+            ${escapeHtml(frase)}
+          </blockquote>
+
+          <blockquote>
+            <div class="verseRef"><strong>Referencia bíblica (Católica):</strong> ${escapeHtml(verse.ref)}</div>
+            <div class="verseIdea"><strong>Idea/paráfrasis (no literal):</strong> ${escapeHtml(verse.idea)}</div>
+          </blockquote>
+        </div>
+
+        <div class="cardActions">
+          <button class="btnTiny good" type="button" data-action="copy">📋 Copiar</button>
+          <button class="btnTiny share" type="button" data-action="share">📲 Compartir / Enviar</button>
+        </div>
+      `;
+
+      card.querySelector('[data-action="copy"]').addEventListener("click", async () => {
+        try{
+          await navigator.clipboard.writeText(shareText);
+          showToast("Copiado ✅");
+        }catch{
+          const ta = document.createElement("textarea");
+          ta.value = shareText;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+          showToast("Copiado ✅");
+        }
+      });
+
+      card.querySelector('[data-action="share"]').addEventListener("click", async () => {
+        try{
+          if(navigator.share){
+            await navigator.share({ title: "Frase + Referencia bíblica", text: shareText });
+          }else{
+            await navigator.clipboard.writeText(shareText);
+            showToast("Tu navegador no permite compartir. Ya se copió ✅");
+          }
+        }catch{
+          showToast("No se pudo compartir (cancelado o no disponible).");
+        }
+      });
+
+      return card;
+    }
+
+    // Filtro global (arriba)
+    let currentFilter = "todos";
+    const filterButtons = Array.from(document.querySelectorAll(".filterBtn"));
+
+    function applyFilter(){
+      const cards = Array.from(document.querySelectorAll(".card"));
+      cards.forEach(c => {
+        const f = c.dataset.focus || "todos";
+        const show = (currentFilter === "todos") || (f === currentFilter);
+        c.style.display = show ? "block" : "none";
+      });
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        currentFilter = btn.dataset.filter;
+        filterButtons.forEach(b => b.classList.toggle("on", b === btn));
+        applyFilter();
+      });
+    });
+
+    // Eventos
+    document.getElementById("btnGenerar").addEventListener("click", () => {
+      const situacionLabel = elSituacion.options[elSituacion.selectedIndex].textContent;
+      const nota = elNota.value;
+
+      const emociones = new Set(estadoEmociones);
+      if(!emociones.size) emociones.add("Preocupación");
+
+      const card = makeCard({ situacionLabel, emociones, nota });
+      elCards.prepend(card);
+
+      applyFilter();
+      showToast("Tarjeta generada ✨");
+    });
+
+    document.getElementById("btnPDF").addEventListener("click", () => window.print());
+
+    document.getElementById("btnLimpiar").addEventListener("click", () => {
+      elCards.innerHTML = "";
+      showToast("Tarjetas limpiadas 🧹");
+    });
+  </script>
+</body>
+</html>
